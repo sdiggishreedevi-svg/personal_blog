@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081522">
+  <meta name="description" content="Personal portfolio of Shreedevi S. Diggi, Information Science and Engineering student at REVA University.">
+  <title>Shreedevi S. Diggi | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #081522;
+      --bg-soft: #0d1e2d;
+      --panel: rgba(17, 39, 56, .78);
+      --panel-solid: #102638;
+      --text: #edf7fb;
+      --muted: #a9bdc9;
+      --teal: #43e0c1;
+      --blue: #68a9ff;
+      --line: rgba(160, 198, 216, .15);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(50, 133, 173, .16), transparent 28rem),
+        radial-gradient(circle at 8% 35%, rgba(48, 202, 174, .08), transparent 26rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 21, 34, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: .91rem; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--teal); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); color: var(--text);
+      background: var(--panel-solid); border-radius: 10px; padding: 8px 11px; cursor: pointer;
+    }
+    .hero { min-height: 660px; display: grid; align-items: center; padding: 88px 0 100px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 70px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--teal);
+      text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 800;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--teal); }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0 20px; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 27px 0 32px; }
+    .pill {
+      border: 1px solid var(--line); background: rgba(16, 38, 56, .7);
+      color: #c6d8e2; padding: 8px 13px; border-radius: 999px; font-size: .83rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 19px; border-radius: 11px; font-weight: 750; font-size: .92rem;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(110deg, var(--teal), #72c9ff); color: #06202a; box-shadow: 0 10px 28px rgba(67, 224, 193, .16); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(17, 39, 56, .55); }
+    .hero-art {
+      min-height: 360px; position: relative; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 30px;
+      background: linear-gradient(145deg, rgba(24, 62, 80, .75), rgba(11, 28, 43, .88));
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; border: 1px solid rgba(67, 224, 193, .22); border-radius: 50%;
+      width: 270px; height: 270px;
+    }
+    .hero-art::after { width: 340px; height: 340px; border-color: rgba(104, 169, 255, .18); }
+    .code-window {
+      position: relative; z-index: 1; width: min(290px, 82%); padding: 19px;
+      border: 1px solid rgba(190, 225, 237, .17); border-radius: 17px;
+      background: rgba(5, 17, 28, .88); box-shadow: 0 20px 55px rgba(0,0,0,.3);
+      transform: rotate(-4deg);
+    }
+    .window-dots { display: flex; gap: 6px; margin-bottom: 23px; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #4b7285; }
+    .window-dots i:first-child { background: #f28d83; }
+    .window-dots i:nth-child(2) { background: #e9c36b; }
+    .window-dots i:nth-child(3) { background: #60d6b3; }
+    .code-line { height: 8px; border-radius: 8px; margin: 13px 0; background: #244457; }
+    .code-line.short { width: 43%; background: #3c9b91; }
+    .code-line.mid { width: 72%; }
+    .code-line.long { width: 91%; background: #315d83; }
+    .code-caption { color: #91b2c3; font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 22px; }
+    section { padding: 88px 0; }
+    .section-heading { margin-bottom: 35px; max-width: 680px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.15; margin: 13px 0; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 27px; box-shadow: var(--shadow);
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 1.13rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .education-line { display: flex; gap: 15px; align-items: flex-start; }
+    .icon-box {
+      flex: 0 0 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 13px; color: var(--teal); background: rgba(67, 224, 193, .1);
+      border: 1px solid rgba(67, 224, 193, .18);
+    }
+    .education-line strong { display: block; margin-bottom: 3px; }
+    .education-line span { color: var(--muted); font-size: .92rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      min-height: 285px; display: flex; flex-direction: column; align-items: flex-start;
+      background: linear-gradient(160deg, rgba(18, 45, 63, .95), rgba(12, 29, 44, .9));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 25px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(67, 224, 193, .5); }
+    .project-number { color: var(--teal); font: 800 .8rem ui-monospace, monospace; letter-spacing: .1em; }
+    .project-card h3 { margin: 20px 0 9px; font-size: 1.2rem; }
+    .project-card p { color: var(--muted); font-size: .93rem; margin: 0 0 22px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tag { font-size: .76rem; color: #b8d5df; background: rgba(104, 169, 255, .1); border: 1px solid rgba(104, 169, 255, .15); padding: 5px 9px; border-radius: 7px; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+      border: 1px solid var(--line); border-radius: 12px; background: rgba(17, 39, 56, .72);
+      color: #d9e9ef; transition: border-color .2s ease, transform .2s ease;
+    }
+    .skill:hover { border-color: rgba(67, 224, 193, .5); transform: translateY(-2px); }
+    .skill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px rgba(67,224,193,.5); }
+    .activity-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .activity { display: flex; gap: 16px; padding: 23px; border-radius: 17px; border: 1px solid var(--line); background: rgba(17, 39, 56, .62); }
+    .activity-index { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--teal); background: rgba(67,224,193,.1); font: 800 .82rem ui-monospace, monospace; }
+    .activity h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .activity p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .activity-repo-link {
+      display: inline-block; margin-top: 9px; color: var(--teal);
+      font-size: .86rem; font-weight: 700; text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .activity-repo-link:hover { color: #8af2df; }
+    .contact-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      padding: 38px; border-radius: 25px; border: 1px solid rgba(67,224,193,.22);
+      background: linear-gradient(115deg, rgba(24, 69, 78, .55), rgba(17, 42, 63, .88));
+    }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-link { border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; color: #dcebf0; font-size: .88rem; background: rgba(6, 22, 34, .35); }
+    .contact-link:hover { border-color: var(--teal); color: var(--teal); }
+    footer { padding: 25px 0 35px; border-top: 1px solid var(--line); color: #819ba9; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .75fr; gap: 28px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 15px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, 540px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        flex-direction: column; align-items: flex-start; gap: 15px;
+        background: rgba(8, 21, 34, .98); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: auto; padding: 75px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 270px; }
+      section { padding: 68px 0; }
+      .about-grid, .activity-list, .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 245px; }
+      .contact-panel { padding: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">SD<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Student portfolio</div>
+          <h1>Hi, I'm<br><span>Shreedevi S. Diggi.</span></h1>
+          <p class="hero-copy">An Information Science and Engineering student exploring programming, web development and software development—one project and problem at a time.</p>
+          <div class="hero-meta">
+            <span class="pill">B.Tech · 3rd Semester</span>
+            <span class="pill">REVA University</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Decorative code editor illustration">
+          <div class="code-window">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="code-line short"></div>
+            <div class="code-line long"></div>
+            <div class="code-line mid"></div>
+            <div class="code-line long"></div>
+            <div class="code-line short"></div>
+            <div class="code-caption">learn() · build() · improve()</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">A little about me</div>
+          <h2>Curious by nature.<br>Learning by building.</h2>
+          <p>I enjoy learning new technologies, building projects and strengthening my problem-solving skills.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel reveal">
+            <h3>My introduction</h3>
+            <p>I am an Information Science and Engineering student interested in programming, web development and software development. I like turning what I learn into practical work and continuously improving my skills.</p>
+          </article>
+          <article class="panel reveal">
+            <div class="education-line">
+              <div class="icon-box" aria-hidden="true">⌘</div>
+              <div>
+                <h3>Education</h3>
+                <strong>B.Tech — Information Science and Engineering</strong>
+                <span>3rd Semester · REVA University</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects I've worked on</h2>
+          <p>A few projects that have helped me practise programming concepts and develop practical skills.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <span class="project-number">PROJECT / 01</span>
+            <h3>Organ Donation Management System</h3>
+            <p>Developed using React and HTML. This project gave me practical experience in web development and creating user interfaces.</p>
+            <div class="tag-row"><span class="tag">React</span><span class="tag">HTML</span><span class="tag">Web development</span></div>
+          </article>
+          <article class="project-card reveal">
+            <span class="project-number">PROJECT / 02</span>
+            <h3>2D Graph Editor</h3>
+            <p>Developed using C programming, exploring two-dimensional arrays, graph representation and menu-driven programming.</p>
+            <div class="tag-row"><span class="tag">C</span><span class="tag">2D arrays</span><span class="tag">Graphs</span></div>
+          </article>
+          <article class="project-card reveal">
+            <span class="project-number">PROJECT / 03</span>
+            <h3>Simple Line Editor</h3>
+            <p>A C programming project with line insertion and deletion, text search, find and replace, undo, and file save and load operations.</p>
+            <div class="tag-row"><span class="tag">C</span><span class="tag">Text editing</span><span class="tag">File handling</span></div>
+          </article>
+          <article class="project-card reveal">
+            <span class="project-number">PROJECT / 04</span>
+            <h3>Localo</h3>
+            <p>Developed as an academic project concept during my first-semester Innovation and Entrepreneurship (I&amp;E) coursework. Localo explores an idea for connecting customers with local helpers for everyday services such as home cleaning, cooking, laundry, childcare, pet care and minor repairs, with proposed features for provider discovery, bookings, reviews and customer support. This was a classroom project concept and has not been deployed or launched as a live platform.</p>
+            <div class="tag-row"><span class="tag">Academic I&amp;E Project</span><span class="tag">First Semester</span><span class="tag">Concept · Not deployed</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">What I'm learning</div>
+          <h2>Technical skills</h2>
+          <p>Tools and areas I have explored through coursework, practice and projects.</p>
+        </div>
+        <div class="skills-wrap reveal">
+          <span class="skill">C Programming</span>
+          <span class="skill">Python</span>
+          <span class="skill">HTML</span>
+          <span class="skill">React</span>
+          <span class="skill">Git and GitHub</span>
+          <span class="skill">Problem Solving</span>
+          <span class="skill">Web Development</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Learning journey</div>
+          <h2>Academic & portfolio activities</h2>
+          <p>Hands-on activities that introduced me to programming practice, version control and collaboration.</p>
+        </div>
+        <div class="activity-list">
+          <article class="activity reveal">
+            <div class="activity-index">01</div>
+            <div>
+              <h3>Hello World Repository</h3>
+              <p>Created and maintained a GitHub repository for a Hello World program, learning programming basics and getting started with GitHub.</p>
+              <!-- Replace the placeholder href with the actual repository URL. -->
+              <a class="activity-repo-link" href="https://github.com/sdiggishreedevi-svg/HelloWorld" target="_blank" rel="noopener noreferrer">Hello World GitHub repository URL ↗</a>
+            </div>
+          </article>
+          <article class="activity reveal">
+            <div class="activity-index">02</div>
+            <div><h3>Pair Programming & Collaboration</h3><p>Explored collaborative development using GitHub and learned about sharing code, collaboration and managing project changes with Git.</p></div>
+          </article>
+          <article class="activity reveal">
+            <div class="activity-index">03</div>
+            <div><h3>Git and GitHub</h3><p>Practised repository management, tracking changes and maintaining project files using Git and GitHub.</p></div>
+          </article>
+          <article class="activity reveal">
+            <div class="activity-index">04</div>
+            <div>
+              <h3>LeetCode Practice</h3>
+              <p>Practised programming problems on LeetCode and maintained a solutions repository to improve logical thinking and problem-solving skills.</p>
+              <!-- Replace the placeholder href with the actual solutions repository URL. -->
+              <a class="activity-repo-link" href="https://github.com/sdiggishreedevi-svg/leetcode-solutions" target="_blank" rel="noopener noreferrer">LeetCode solutions repository URL ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Let's connect.</h2>
+            <p>I'm always interested in learning, sharing ideas and connecting with others in tech.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="https://www.linkedin.com/in/shreedevi-s-diggi-79b34339a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="contact-link" href="mailto:sdiggishreedevi@gmail.com" aria-label="Email Shreedevi">sdiggishreedevi@gmail.com</a>
+            <a class="contact-link" href="https://github.com/sdiggishreedevi-svg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Shreedevi S. Diggi</span>
+      <span>Designed with curiosity and code.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
