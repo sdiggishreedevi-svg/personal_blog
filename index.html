@@ -124,19 +124,31 @@
     }
     .education-line strong { display: block; margin-bottom: 3px; }
     .education-line span { color: var(--muted); font-size: .92rem; }
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
     .project-card {
-      min-height: 285px; display: flex; flex-direction: column; align-items: flex-start;
-      background: linear-gradient(160deg, rgba(18, 45, 63, .95), rgba(12, 29, 44, .9));
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 25px;
-      transition: transform .25s ease, border-color .25s ease;
+      min-height: 320px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: flex-start;
+      background: linear-gradient(145deg, rgba(20, 51, 70, .98), rgba(10, 27, 42, .96));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 29px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .project-card:hover { transform: translateY(-6px); border-color: rgba(67, 224, 193, .5); }
-    .project-number { color: var(--teal); font: 800 .8rem ui-monospace, monospace; letter-spacing: .1em; }
-    .project-card h3 { margin: 20px 0 9px; font-size: 1.2rem; }
-    .project-card p { color: var(--muted); font-size: .93rem; margin: 0 0 22px; }
+    .project-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--blue)); opacity: .8;
+    }
+    .project-card::after {
+      content: ""; position: absolute; width: 150px; height: 150px; right: -85px; top: -85px;
+      border: 1px solid rgba(104, 169, 255, .14); border-radius: 50%; pointer-events: none;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(67, 224, 193, .55); box-shadow: 0 18px 42px rgba(0, 0, 0, .24); }
+    .project-number { color: var(--teal); font: 800 .78rem ui-monospace, monospace; letter-spacing: .12em; }
+    .project-card h3 { margin: 17px 0 10px; font-size: 1.24rem; line-height: 1.3; }
+    .project-card p { color: var(--muted); font-size: .94rem; line-height: 1.7; margin: 0 0 13px; }
+    .project-focus { color: #c5d9e3 !important; font-size: .86rem !important; margin: 0 0 22px !important; }
+    .project-focus strong { color: var(--teal); font-weight: 750; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-    .tag { font-size: .76rem; color: #b8d5df; background: rgba(104, 169, 255, .1); border: 1px solid rgba(104, 169, 255, .15); padding: 5px 9px; border-radius: 7px; }
+    .tag { font-size: .76rem; color: #c6ddec; background: rgba(104, 169, 255, .1); border: 1px solid rgba(104, 169, 255, .2); padding: 6px 10px; border-radius: 8px; }
     .skills-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
     .skill {
       display: flex; align-items: center; gap: 10px; padding: 13px 16px;
@@ -173,7 +185,7 @@
     :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: 1fr .75fr; gap: 28px; }
-      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
       .contact-panel { align-items: flex-start; flex-direction: column; }
       .nav-links { gap: 15px; }
     }
@@ -192,7 +204,7 @@
       .hero-art { min-height: 270px; }
       section { padding: 68px 0; }
       .about-grid, .activity-list, .projects-grid { grid-template-columns: 1fr; }
-      .project-card { min-height: 245px; }
+      .project-card { min-height: 0; padding: 24px; }
       .contact-panel { padding: 27px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -206,8 +218,8 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home">SD<span>.</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -282,28 +294,32 @@
           <p>A few projects that have helped me practise programming concepts and develop practical skills.</p>
         </div>
         <div class="projects-grid">
-          <article class="project-card reveal">
+          <article class="project-card reveal" aria-labelledby="project-organ-donation">
             <span class="project-number">PROJECT / 01</span>
-            <h3>Organ Donation Management System</h3>
-            <p>Developed using React and HTML. This project gave me practical experience in web development and creating user interfaces.</p>
+            <h3 id="project-organ-donation">Organ Donation Management System</h3>
+            <p>Developed using React and HTML to present organ-donation-related information through a web interface.</p>
+            <p class="project-focus"><strong>Focus:</strong> React components, HTML structure and user-interface development.</p>
             <div class="tag-row"><span class="tag">React</span><span class="tag">HTML</span><span class="tag">Web development</span></div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card reveal" aria-labelledby="project-graph-editor">
             <span class="project-number">PROJECT / 02</span>
-            <h3>2D Graph Editor</h3>
-            <p>Developed using C programming, exploring two-dimensional arrays, graph representation and menu-driven programming.</p>
+            <h3 id="project-graph-editor">2D Graph Editor</h3>
+            <p>A C project that uses a two-dimensional character array to represent and display graph elements.</p>
+            <p class="project-focus"><strong>Focus:</strong> 2D arrays, graph representation and menu-driven editing operations.</p>
             <div class="tag-row"><span class="tag">C</span><span class="tag">2D arrays</span><span class="tag">Graphs</span></div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card reveal" aria-labelledby="project-line-editor">
             <span class="project-number">PROJECT / 03</span>
-            <h3>Simple Line Editor</h3>
-            <p>A C programming project with line insertion and deletion, text search, find and replace, undo, and file save and load operations.</p>
+            <h3 id="project-line-editor">Simple Line Editor</h3>
+            <p>A menu-driven C program for inserting and deleting lines, searching text, finding and replacing words, and saving or loading a document.</p>
+            <p class="project-focus"><strong>Focus:</strong> String handling, arrays, file operations and undo functionality.</p>
             <div class="tag-row"><span class="tag">C</span><span class="tag">Text editing</span><span class="tag">File handling</span></div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card reveal" aria-labelledby="project-localo">
             <span class="project-number">PROJECT / 04</span>
-            <h3>Localo</h3>
-            <p>Developed as an academic project concept during my first-semester Innovation and Entrepreneurship (I&amp;E) coursework. Localo explores an idea for connecting customers with local helpers for everyday services such as home cleaning, cooking, laundry, childcare, pet care and minor repairs, with proposed features for provider discovery, bookings, reviews and customer support. This was a classroom project concept and has not been deployed or launched as a live platform.</p>
+            <h3 id="project-localo">Localo</h3>
+            <p>An academic project concept from my first-semester Innovation and Entrepreneurship (I&amp;E) coursework. It explores connecting customers with local helpers for everyday services, with proposed provider discovery, bookings and reviews.</p>
+            <p class="project-focus"><strong>Focus:</strong> Identifying a user need and developing a service-platform concept. This project has not been deployed or launched.</p>
             <div class="tag-row"><span class="tag">Academic I&amp;E Project</span><span class="tag">First Semester</span><span class="tag">Concept · Not deployed</span></div>
           </article>
         </div>
@@ -396,6 +412,14 @@
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
+    function closeNavigation(returnFocus = false) {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+      if (returnFocus) menuToggle.focus();
+    }
+
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -404,26 +428,32 @@
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
-      });
+      link.addEventListener('click', () => closeNavigation());
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeNavigation(true);
+      }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add('visible'));
+    }
   </script>
 </body>
 </html>

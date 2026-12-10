@@ -1,0 +1,105 @@
+Create a modern, attractive, professional one-page personal portfolio website for me.
+
+## 1. Personal Details
+
+- Name: Shreedevi S. Diggi
+- Education: B.Tech, 3rd Semester
+- Branch: Information Science and Engineering
+- University: REVA University
+
+## 2. About Me
+
+I am an Information Science and Engineering student interested in programming, web development and software development. I enjoy learning new technologies, building projects and improving my problem-solving skills.
+
+## 3. Portfolio Building Activities
+
+**Activity 1 – Hello World Repository**\
+Created and maintained my own Hello World program in a GitHub repository. This helped me understand the basics of programming and GitHub.
+
+
+
+**Activity 2 – Pair Programming and Collaboration**\
+Explored pair programming and collaborative development using GitHub. Learned about sharing code, collaboration and managing project changes using Git and GitHub.
+
+
+
+**Activity 3 – Git and GitHub**\
+Practised Git and GitHub, including repository management, tracking changes and maintaining project files.
+
+
+
+**Activity 4 – LeetCode Practice**\
+Practised programming problems on LeetCode and maintained my own solutions repository to improve logical thinking and problem-solving skills.
+
+## 4. Projects
+
+**Organ Donation Management System**\
+Developed using React and HTML. This project helped me gain practical experience in web development and user interface creation.
+
+
+
+**2D Graph Editor**\
+Developed using C programming. It helped me understand two-dimensional arrays, graph representation and menu-driven programming.
+
+
+
+**Simple Line Editor**\
+Developed using C programming. It includes inserting and deleting lines, searching, finding and replacing text, undoing actions, and saving and loading files.
+
+## 5. Technical Skills
+
+- C Programming
+- Python
+- HTML
+- React
+- Git and GitHub
+- Problem Solving
+- Web Development
+
+## 6. Website Sections
+
+Create the following sections:
+
+1. Home – My name, introduction and a welcome message.
+2. About Me – My education, interests and learning journey.
+3. Projects – Display my three projects with descriptions.
+4. Skills – Display my technical skills.
+5. Academic Activities – Show my Portfolio Building activities.
+6. Contact – Include my LinkedIn profile and placeholders for email and GitHub links.
+
+LinkedIn: [https://www.linkedin.com/in/shreedevi-s-diggi-79b34339a/](https://www.linkedin.com/in/shreedevi-s-diggi-79b34339a/)
+
+## 7. Design Requirements
+
+- Modern and clean developer portfolio.
+- Dark navy background with teal and blue highlights.
+- Professional but approachable appearance.
+- Responsive layout for desktop and mobile.
+- Attractive project cards.
+- Smooth navigation and subtle animations.
+- Readable fonts and good spacing.
+
+## 8. Important Instructions
+
+- Use only the information provided.
+- Do not invent achievements, experience or project features.
+- Do not invent repository URLs or contact details.
+- Keep placeholders wherever information is missing.
+- Make all sections complete and visually attractive.
+- Generate a complete, ready-to-publish index.html file.
+- I should not need to manually write or edit code.
+
+Create the final website based on these requirements.
+## Follow-up Prompt 2 – Improve Project Presentation
+
+Improve the Projects section of my personal portfolio website.
+
+1. Make each project card more attractive and organized.
+2. Add clear and meaningful descriptions for all four projects.
+3. Highlight the technologies used in each project.
+4. Improve spacing, alignment and hover effects.
+5. Make the project cards responsive on mobile and desktop.
+6. Clearly mention that Localo is an academic project concept and has not been deployed.
+7. Maintain the existing dark navy, teal and blue colour theme.
+
+Do not remove any existing portfolio sections or change my personal details.

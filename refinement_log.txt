@@ -1,0 +1,38 @@
+# Activity 12 – Website Refinement Log
+
+**Student:** Shreedevi S. Diggi  
+**Project:** Personal Blog / Portfolio Website
+
+## Initial Website Review
+
+The initial website was created using HTML, CSS and JavaScript. It included Home, About, Projects, Skills, Activities and Contact sections. It used a dark theme with teal and blue highlights.
+
+## Refinement 1 – Navigation and Accessibility
+
+**Prompt used:** Improve navigation accessibility and usability.
+
+**Changes made:**
+- Improved keyboard accessibility.
+- Added Escape-key support for the mobile navigation menu.
+- Improved navigation labels.
+- Added accessibility improvements to project sections.
+
+**Result:** The navigation became easier to use and more accessible.
+
+## Refinement 2 – Project Presentation
+
+**Prompt used:** Improve the Projects section of my personal portfolio website.
+
+**Changes made:**
+- Improved project card layout and spacing.
+- Added clearer project descriptions.
+- Highlighted technologies used.
+- Improved hover effects.
+- Maintained responsive design.
+- Clearly identified Localo as an academic concept that has not been deployed.
+
+**Result:** The Projects section became more organized, attractive and easier to understand.
+
+## Final Reflection
+
+This activity helped me understand how AI can be used to create and improve a website. I learned that an initial prompt may produce a good starting point, but follow-up prompts are useful for improving the design and usability. I also learned to review generated code, make changes and maintain my project using GitHub.
